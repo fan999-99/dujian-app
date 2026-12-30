@@ -225,8 +225,25 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    text-align: left;
+    transition: opacity 0.2s;
     --beam: #D8C2A3;
   }
+  .club-mini:hover { opacity: 0.94; }
+  .club-tier-card { padding: 14px 16px; margin-bottom: 10px; border: 1px solid var(--line); }
+  .club-tier-card.stone { background: #FFFFFF; border-color: var(--ink); color: var(--ink); --beam: #9A846A; }
+  .club-tier-card.bronze { background: linear-gradient(135deg, #664F38 0%, #463525 100%); border-color: #664F38; color: #FFFFFF; --beam: #D8C2A3; }
+  .club-tier-card.grad { background: #141517; border-color: #2C2E33; color: #C2B29C; --beam: #C2B29C; }
+  .club-tier-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .club-tier-top svg { width: 20px; height: 20px; color: currentColor; }
+  .club-tier-top span { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; opacity: 0.8; }
+  .club-tier-card h5 { font-family: var(--serif); font-size: 19px; font-weight: 500; margin-bottom: 4px; letter-spacing: 0.05em; }
+  .club-tier-card p { font-size: 11px; opacity: 0.85; line-height: 1.5; }
+  .dining-conf { border: 1px solid var(--mineral); background: #F3F6F4; padding: 12px 14px; margin-bottom: 12px; }
+  .dining-conf .eyebrow { color: var(--mineral); display: block; margin-bottom: 3px; }
+  .dining-conf b { font-family: var(--serif); font-size: 15px; display: block; color: var(--ink); margin-bottom: 2px; }
+  .dining-conf p { font-size: 11px; color: var(--muted); }
   .club-mini svg { width: 22px; height: 22px; color: #FFFFFF; }
   .club-mini b { font-family: var(--serif); font-size: 15px; font-weight: 400; display: block; }
   .club-mini span { font-family: var(--mono); font-size: 9.5px; color: #E5D4BC; letter-spacing: 0.12em; }
@@ -659,6 +676,7 @@ const state = {
   mealSlot: '15:30',
   diningGuests: 2,
   seat: 'window',
+  diningBooking: null,
   requested: { pillow: true, turndown: false },
   einvoice: true,
   checkedOut: false
@@ -688,6 +706,31 @@ function openInfo(key) {
   document.getElementById('sheetMask').classList.add('open');
 }
 function closeInfo() { document.getElementById('sheetMask').classList.remove('open'); }
+function openClub() {
+  const isZh = lang === 'zh';
+  const tiers = [
+    { cls: 'stone',  no: 'TIER 01', ttl: '石 · STONE',  desc: isZh ? 'GRAD CLUB · 常规会员 · 直订 95 折 · 专属电子房卡' : 'Standard Member · 5% Direct Off · Seamless NFC Key' },
+    { cls: 'bronze', no: 'TIER 02 · ' + (isZh ? '当前等级' : 'ACTIVE'), ttl: '铜 · BRONZE', desc: isZh ? '进阶会员 · 直订 9 折 · 延迟退房至 14:00 · 欢迎茶礼' : 'Active Tier · 10% Direct Off · Late Check-out 14:00' },
+    { cls: 'grad',   no: 'TIER 03', ttl: '度 · GRAD',   desc: isZh ? '尊享会员 · 直订 85 折 · 免费东方茶席 · 优先升房' : 'Signature Tier · 15% Direct Off · Complimentary Tea Ritual' }
+  ];
+  document.getElementById('sheetBody').innerHTML = `
+    <div class="sheet-top"><span class="eyebrow">GRAD CLUB · ${isZh ? '会员体系' : 'MEMBERSHIP'}</span><button onclick="closeInfo()" class="mono" style="font-size:11px;color:var(--muted)">${t('close')}</button></div>
+    ${tiers.map(tr => `
+      <div class="club-tier-card ${tr.cls}">
+        <div class="club-tier-top"><svg><use href="#emblem"/></svg><span>${tr.no}</span></div>
+        <h5>${tr.ttl}</h5>
+        <p>${tr.desc}</p>
+      </div>`).join('')}`;
+  document.getElementById('sheetMask').classList.add('open');
+}
+function reserveDining() {
+  const meal = MEALS[state.mealIdx];
+  const seatObj = SEATS.find(x => x.id === state.seat) || SEATS[0];
+  const code = 'GD' + Math.floor(100000 + Math.random() * 899999);
+  state.diningBooking = { mealIdx: state.mealIdx, slot: state.mealSlot, guests: state.diningGuests, seat: seatObj, code };
+  toast(`${meal[lang]} · ${state.mealSlot} · ${t('guests')(state.diningGuests)} · #${code}`);
+  render();
+}
 
 const DIAL_META = {
   temp:   { min:16,   max:28,   step:0.5, fmt:v => v.toFixed(1) + '°' },
@@ -791,10 +834,10 @@ function renderScreen() {
         </div>
       </button>
 
-      <div class="club-mini">
+      <button class="club-mini" onclick="openClub()">
         <div><b>${lang==='zh'?'铜 · BRONZE':'BRONZE TIER'}</b><span>${t('clubSub')}</span></div>
         <svg><use href="#emblem"/></svg>
-      </div>
+      </button>
 
       <div class="info-links">
         ${t('infoBtns').map(([k,lbl]) => `<button onclick="openInfo('${k}')">${lbl}</button>`).join('')}
@@ -1009,6 +1052,13 @@ function renderScreen() {
         </div>
       </div>
 
+      ${state.diningBooking ? `
+        <div class="dining-conf">
+          <span class="eyebrow">${lang==='zh'?'餐位预约已确认':'RESERVATION CONFIRMED'} · #${state.diningBooking.code}</span>
+          <b>${MEALS[state.diningBooking.mealIdx][lang]} · ${state.diningBooking.slot} · ${t('guests')(state.diningBooking.guests)}</b>
+          <p>${state.diningBooking.seat[lang]} · ${lang==='zh'?'2F 「间」餐厅':'2F JIAN Restaurant'}</p>
+        </div>` : ''}
+
       <span class="eyebrow">${t('sesLbl')}</span>
       <div class="ses-grid">
         ${MEALS.map((m,i) => `<button class="ses-btn ${i===state.mealIdx?'on':''}" onclick="state.mealIdx=${i};state.mealSlot=MEALS[${i}].slots[Math.min(2,MEALS[${i}].slots.length-1)];render()"><b>${m[lang]}</b><small>${m.range}</small></button>`).join('')}
@@ -1033,7 +1083,7 @@ function renderScreen() {
         </select>
       </div>
 
-      <button class="btn-full" style="margin-bottom:15px" onclick="toast('${meal[lang]} · ${state.mealSlot} · ${t('guests')(state.diningGuests)} · #GD${Math.floor(100000+Math.random()*899999)}')">${t('reserveTbl')} · ${state.mealSlot}</button>
+      <button class="btn-full ${state.diningBooking ? 'bronze' : ''}" style="margin-bottom:15px" onclick="reserveDining()">${state.diningBooking ? `${lang==='zh'?'已预约':'RESERVED'} · ${state.diningBooking.slot} · #${state.diningBooking.code} ✓` : `${t('reserveTbl')} · ${state.mealSlot}`}</button>
 
       <span class="eyebrow" style="display:block;margin-bottom:7px">${t('quietReq')}</span>
       <div class="req-card">
