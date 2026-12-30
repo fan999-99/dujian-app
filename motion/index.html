@@ -93,7 +93,7 @@
     <input type="range" id="scrub" min="0" max="7" step="0.01" value="0">
     <span class="time" id="timeLbl">0.00s / 7.00s</span>
     <span class="phase" id="phaseLbl">01 · MONOLITH FRAME</span>
-    <button class="bronze" id="recBtn">Export WebM</button>
+    <a href="dujian-logo-motion.mp4" download="GRAD_HOTEL_Logo_Motion_1080p60.mp4" style="font-family:var(--mono);font-size:11px;letter-spacing:0.12em;background:#9A846A;border:1px solid #9A846A;color:#FFFFFF;padding:8px 14px;text-transform:uppercase;text-decoration:none;">Download MP4</a>
   </div>
 </div>
 
@@ -271,7 +271,8 @@ playBtn.onclick = () => { playing = !playing; lastTs = performance.now(); update
 document.getElementById('replayBtn').onclick = () => { curT = 0; playing = true; lastTs = performance.now(); drawFrame(0); updateHud(); };
 scrub.oninput = e => { playing = false; curT = parseFloat(e.target.value); drawFrame(curT); updateHud(); };
 
-document.getElementById('recBtn').onclick = async () => {
+const recBtn = document.getElementById('recBtn');
+if (recBtn) recBtn.onclick = async () => {
   if (!cv.captureStream || typeof MediaRecorder === 'undefined') return alert('MediaRecorder not supported in this browser.');
   const stream = cv.captureStream(60);
   const rec = new MediaRecorder(stream, { mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm' });
