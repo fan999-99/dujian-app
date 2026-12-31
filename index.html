@@ -243,13 +243,17 @@
     border: 1px solid var(--ink);
     padding: 13px 15px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    gap: 11px;
   }
-  .stay-banner h4 { font-family: var(--serif); font-size: 15px; font-weight: 500; margin: 2px 0; }
+  .sb-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .stay-banner h4 { font-family: var(--serif); font-size: 15.5px; font-weight: 500; margin: 2px 0; }
   .stay-banner p { font-family: var(--mono); font-size: 10px; color: var(--muted); }
-  .stay-banner .cta { background: var(--ink); color: #FFFFFF; font-size: 10.5px; letter-spacing: 0.1em; padding: 9px 12px; text-transform: uppercase; white-space: nowrap; }
+  .pay-badge { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; padding: 3px 7px; border: 1px solid var(--bronze); color: var(--bronze); text-transform: uppercase; white-space: nowrap; flex: none; }
+  .pay-badge.paid { border-color: var(--mineral); background: #F3F6F4; color: var(--mineral); }
+  .sb-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stay-banner .cta { background: var(--ink); color: #FFFFFF; font-size: 10.5px; letter-spacing: 0.1em; padding: 9px 10px; text-transform: uppercase; white-space: nowrap; text-align: center; }
+  .stay-banner .cta.line { background: var(--warm); color: var(--ink); border: 1px solid var(--ink); }
 
   .qa-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
   .qa-tile { border: 1px solid var(--line); background: var(--warm); padding: 11px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 10.5px; color: var(--ink); }
@@ -935,12 +939,18 @@ function renderScreen() {
     </div>
 
     <div class="stay-banner">
-      <div>
-        <span class="eyebrow">${t('activeStay')} · ${t('nights')(n)}</span>
-        <h4>${rCur[lang]}</h4>
-        <p>${fmtShort(state.inDate)} — ${fmtShort(state.outDate)} · 0804</p>
+      <div class="sb-top">
+        <div>
+          <span class="eyebrow">${t('activeStay')} · ${t('nights')(n)}</span>
+          <h4>${rCur[lang]}</h4>
+          <p>${fmtShort(state.inDate)} — ${fmtShort(state.outDate)} · 0804 · ${state.guestName || 'Alex Chen'}</p>
+        </div>
+        <span class="pay-badge ${state.lastBooking ? 'paid' : ''}">${state.lastBooking ? (lang==='zh'?'已支付 ✓':'PAID ✓') : (lang==='zh'?'待支付':'UNPAID')}</span>
       </div>
-      <button class="cta" onclick="go('checkin')">${t('checkinBtn')}</button>
+      <div class="sb-acts">
+        <button class="cta line" onclick="go('booking')">${state.lastBooking ? (lang==='zh'?'修改信息 / 订单':'Edit / Receipt') : (lang==='zh'?'填写姓名与支付':'Guest & Pay')}</button>
+        <button class="cta" onclick="go('checkin')">${t('checkinBtn')}</button>
+      </div>
     </div>
 
     <div class="pad" style="padding-top:0">
@@ -1209,11 +1219,16 @@ function renderScreen() {
         <div class="st-seg">${t('ciSteps')[2]}</div>
       </div>
       <div class="ci-card">
-        <span class="eyebrow" style="display:block;margin-bottom:7px">RESERVATION #${state.reservationCode}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+          <span class="eyebrow">RESERVATION #${state.reservationCode}</span>
+          <button class="bk-edit" onclick="go('booking')">${lang==='zh'?'修改姓名与支付':'Edit & Pay'}</button>
+        </div>
         <div class="ci-kv"><span>${t('ciGuest')}</span><b>${state.guestName || 'Alex Chen'}</b></div>
+        <div class="ci-kv"><span>${lang==='zh'?'手机号':'Mobile'}</span><b class="mono">${maskPhone(state.guestPhone)}</b></div>
         <div class="ci-kv"><span>${t('ciDest')}</span><b>${dCur[lang]}</b></div>
         <div class="ci-kv"><span>${t('ciRoom')}</span><b>${rCur[lang]} × ${state.rooms}</b></div>
         <div class="ci-kv"><span>${t('ciStay')}</span><b class="mono">${fmtShort(state.inDate)} — ${fmtShort(state.outDate)} (${t('nights')(n)})</b></div>
+        <div class="ci-kv"><span>${lang==='zh'?'支付状态':'Payment'}</span><b style="color:${state.lastBooking?'var(--mineral)':'var(--bronze)'}">${state.lastBooking ? (lang==='zh'?`已支付 · ${state.lastBooking.totalStr}`:`Paid · ${state.lastBooking.totalStr}`) : (lang==='zh'?'待支付（点击上方去支付）':'Unpaid · Tap Edit & Pay')}</b></div>
         <div class="ci-kv"><span>${t('ciUnit')}</span><b class="mono">8F · Room 0804</b></div>
       </div>
 
@@ -1420,6 +1435,9 @@ function renderScreen() {
     const tax = lang==='zh' ? 0 : Math.round((roomSub + teaFee - disc) * 0.13 * 100) / 100;
     const grand = (roomSub + teaFee - disc + tax).toLocaleString(undefined, { minimumFractionDigits: lang==='zh'?0:2, maximumFractionDigits: 2 });
     const sym = lang==='zh' ? '¥' : '$';
+    const payShort = state.payMethod === 'apple' ? (lang==='zh'?'微信 / Apple Pay':'Apple / WeChat Pay')
+      : state.payMethod === 'card' ? 'Visa ••4082'
+      : (lang==='zh'?'到店结算':'Pay at Property');
     return `
     <div class="app-hdr">
       <div class="hdr-left">
@@ -1431,12 +1449,12 @@ function renderScreen() {
     <div class="pad">
       ${state.checkedOut ? `<div class="done-banner"><h4>${t('coDoneT')}</h4><p>${t('coDoneP')}</p></div>` : ''}
       <div class="folio-box">
-        <span class="eyebrow" style="display:block;margin-bottom:7px">${t('folio')}</span>
+        <span class="eyebrow" style="display:block;margin-bottom:7px">${t('folio')} · ${state.guestName || 'Alex Chen'}</span>
         <div class="folio-row"><span>${rCur[lang]} (${t('nights')(n)} × ${state.rooms})</span><b class="mono">${sym}${roomSub.toLocaleString()}</b></div>
         <div class="folio-row"><span>${t('teaFee')}</span><b class="mono">${sym}${teaFee}</b></div>
         <div class="folio-row"><span>${t('disc')}</span><b class="mono" style="color:var(--mineral)">−${sym}${disc.toLocaleString()}</b></div>
         ${lang==='en' ? `<div class="folio-row"><span>${t('tax')}</span><b class="mono">$${tax.toFixed(2)}</b></div>` : ''}
-        <div class="folio-row tot"><span>${t('total')}</span><span class="serif">${sym}${grand}</span></div>
+        <div class="folio-row tot"><span>${lang==='zh'?`实付合计 · ${payShort}`:`Total · ${payShort}`}</span><span class="serif">${sym}${grand}</span></div>
       </div>
 
       <div class="inv-box">
