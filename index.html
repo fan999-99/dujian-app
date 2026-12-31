@@ -107,17 +107,29 @@
   .pad { padding: 14px 22px 24px; }
 
   .app-hdr {
-    padding: 8px 22px 13px;
+    padding: 8px 18px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     border-bottom: 1px solid var(--line);
   }
   .app.dark .app-hdr { border-bottom-color: var(--line-d); }
-  .app-hdr .ttl { font-family: var(--serif); font-size: 19px; font-weight: 500; letter-spacing: 0.03em; }
-  .app-hdr .sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--bronze); text-transform: uppercase; display: block; margin-bottom: 2px; }
+  .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .nav-back {
+    width: 30px; height: 30px; flex: none;
+    border: 1px solid var(--line); background: var(--warm);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink); transition: 0.2s;
+  }
+  .nav-back:hover { border-color: var(--ink); }
+  .app.dark .nav-back { border-color: var(--line-d); background: var(--card-d); color: #C2B29C; }
+  .app.dark .nav-back:hover { border-color: #C2B29C; }
+  .nav-back svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+  .app-hdr .ttl { font-family: var(--serif); font-size: 18px; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app-hdr .sub { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--bronze); text-transform: uppercase; display: block; margin-bottom: 1px; }
   .app.dark .app-hdr .sub { color: var(--bronze-l); }
-  .hdr-right { display: flex; align-items: center; gap: 8px; }
+  .hdr-right { display: flex; align-items: center; gap: 6px; flex: none; }
   .mini-lang {
     font-family: var(--mono);
     font-size: 9.5px;
@@ -127,8 +139,47 @@
     color: var(--ink);
   }
   .app.dark .mini-lang { border-color: var(--line-d); color: #C2B29C; }
-  .back-btn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted); padding: 4px 0; }
+  .back-btn { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--muted); padding: 4px 0; white-space: nowrap; }
   .app.dark .back-btn { color: #C2B29C; }
+
+  /* SCREEN 02B / 02C: GUEST DETAILS, PAYMENT & CONFIRMED (matching desktop pinpai-dujian) */
+  .bk-sum { border: 1px solid var(--ink); background: #FFFFFF; display: grid; grid-template-columns: 88px 1fr; overflow: hidden; margin-bottom: 13px; }
+  .bk-sum .th { height: 100%; min-height: 82px; }
+  .bk-sum .in { padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+  .bk-sum h4 { font-family: var(--serif); font-size: 14.5px; font-weight: 500; }
+  .bk-sum p { font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+  .bk-sum .row { display: flex; justify-content: space-between; align-items: center; }
+  .bk-edit { font-family: var(--mono); font-size: 9.5px; color: var(--bronze); text-decoration: underline; }
+  .bk-card { border: 1px solid var(--line); background: var(--warm); padding: 13px 14px; margin-bottom: 12px; }
+  .bk-field { margin-bottom: 11px; }
+  .bk-field:last-child { margin-bottom: 0; }
+  .bk-field label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9px; letter-spacing: 0.13em; color: var(--bronze); text-transform: uppercase; margin-bottom: 3px; }
+  .bk-field label span { color: var(--muted); font-size: 8.5px; }
+  .bk-field input {
+    width: 100%; border: 0; border-bottom: 1px solid #D5D2CA; background: transparent;
+    padding: 6px 0; font-size: 12.5px; color: var(--ink); outline: 0; border-radius: 0;
+  }
+  .bk-field input:focus { border-bottom-color: var(--ink); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .req-chip { border: 1px solid var(--line); background: #FFFFFF; padding: 5px 9px; font-size: 10.5px; color: var(--muted); }
+  .req-chip.on { border-color: var(--ink); background: var(--ink); color: #FFFFFF; }
+  .pay-list { display: flex; flex-direction: column; gap: 7px; margin-top: 7px; }
+  .pay-opt {
+    border: 1px solid var(--line); background: #FFFFFF; padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: center; text-align: left; width: 100%;
+  }
+  .pay-opt.on { border-color: var(--ink); background: #FAF9F6; }
+  .pay-opt b { display: block; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .pay-opt small { font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+  .pay-radio { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid #C8C4BC; flex: none; position: relative; }
+  .pay-opt.on .pay-radio { border-color: var(--ink); }
+  .pay-opt.on .pay-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--ink); }
+  .confirm-hero { border: 1px solid var(--ink); background: var(--warm); padding: 20px 16px; text-align: center; margin-bottom: 13px; }
+  .confirm-hero svg { width: 32px; height: 32px; color: var(--ink); --beam: #9A846A; margin: 0 auto 10px; display: block; }
+  .confirm-hero h3 { font-family: var(--serif); font-size: 21px; font-weight: 500; margin-bottom: 6px; }
+  .confirm-hero p { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+  .confirm-code { font-family: var(--serif); font-size: 24px; letter-spacing: 0.14em; color: var(--bronze); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin: 12px 0; }
+  .btn-pair { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 4px; }
 
   /* Bottom Tab Bar */
   .tabbar {
@@ -647,15 +698,30 @@ const INFO_DOCS = {
 };
 
 const SCREENS = [
-  { id:'home',     no:'01', mode:'LIGHT', tab:'home' },
-  { id:'rooms',    no:'02', mode:'LIGHT', tab:'rooms' },
-  { id:'checkin',  no:'03', mode:'LIGHT', tab:'home' },
-  { id:'key',      no:'04', mode:'DARK',  tab:'key' },
-  { id:'temp',     no:'05', mode:'DARK',  tab:'control' },
-  { id:'lighting', no:'06', mode:'DARK',  tab:'control' },
-  { id:'services', no:'07', mode:'LIGHT', tab:'services' },
-  { id:'checkout', no:'08', mode:'LIGHT', tab:'home' }
+  { id:'home',         no:'01',  mode:'LIGHT', tab:'home' },
+  { id:'rooms',        no:'02',  mode:'LIGHT', tab:'rooms' },
+  { id:'booking',      no:'02B', mode:'LIGHT', tab:'rooms' },
+  { id:'booking_done', no:'02C', mode:'LIGHT', tab:'rooms' },
+  { id:'checkin',      no:'03',  mode:'LIGHT', tab:'home' },
+  { id:'key',          no:'04',  mode:'DARK',  tab:'key' },
+  { id:'temp',         no:'05',  mode:'DARK',  tab:'control' },
+  { id:'lighting',     no:'06',  mode:'DARK',  tab:'control' },
+  { id:'services',     no:'07',  mode:'LIGHT', tab:'services' },
+  { id:'checkout',     no:'08',  mode:'LIGHT', tab:'home' }
 ];
+
+const FALLBACK_PARENT = {
+  booking_done: 'booking',
+  booking: 'rooms',
+  lighting: 'temp',
+  checkin: 'home',
+  rooms: 'home',
+  key: 'home',
+  temp: 'home',
+  services: 'home',
+  checkout: 'home'
+};
+const navHistory = [];
 
 const state = {
   screen: params.get('screen') || 'home',
@@ -665,6 +731,14 @@ const state = {
   adults: 2, children: 0, rooms: 1,
   dusk: false,
   selectedRoom: 0,
+  guestName: 'Alex Chen',
+  guestPhone: '+86 138 0013 4829',
+  guestEmail: 'alex.chen@ocadu.ca',
+  promoCode: 'BRONZE10',
+  specialReqs: { highFloor: true, featherFree: false, lateCheckout: false },
+  payMethod: 'apple',
+  reservationCode: 'GH-840219',
+  lastBooking: null,
   arrivalSlot: '15:00',
   idVerified: true,
   unlocked: params.get('unlocked') === '1',
@@ -696,7 +770,67 @@ function setLang(l) {
   render();
 }
 function toggleLang() { setLang(lang === 'en' ? 'zh' : 'en'); }
-function go(id) { state.screen = id; render(); document.getElementById('viewport').scrollTop = 0; }
+function go(id, opts = {}) {
+  if (!opts.skipHistory && state.screen && state.screen !== id) {
+    navHistory.push(state.screen);
+    if (navHistory.length > 30) navHistory.shift();
+  }
+  state.screen = id;
+  render();
+  document.getElementById('viewport').scrollTop = 0;
+}
+function goBack() {
+  const prev = navHistory.length ? navHistory.pop() : (FALLBACK_PARENT[state.screen] || 'home');
+  go(prev, { skipHistory: true });
+}
+function backIconBtn() {
+  return `<button class="nav-back" onclick="goBack()" title="${lang==='zh'?'返回上一步':'Back'}" aria-label="${lang==='zh'?'返回上一步':'Back'}"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>`;
+}
+function validPhone(tel) {
+  const s = (tel || '').trim();
+  return lang === 'zh' ? (/^1\d{10}$/.test(s.replace(/[\s-]/g,'')) || /^\+?[0-9\s-]{8,18}$/.test(s)) : /^\+?[0-9\s-]{7,18}$/.test(s);
+}
+function maskPhone(tel) {
+  const d = (tel || '').replace(/\s+/g, '');
+  return d.length >= 7 ? d.slice(0, 3) + '****' + d.slice(-4) : d;
+}
+function calcRoomPrice() {
+  const rCur = ROOMS[state.selectedRoom];
+  const n = getNights();
+  const base = (lang === 'zh' ? rCur.priceZh : rCur.price) * n * state.rooms;
+  const hasDisc = (state.promoCode || '').trim().length > 0;
+  const disc = hasDisc ? Math.round(base * 0.1) : 0;
+  const tax = lang === 'zh' ? 0 : Math.round((base - disc) * 0.13 * 100) / 100;
+  const total = base - disc + tax;
+  const sym = lang === 'zh' ? '¥' : '$';
+  const fmt = v => sym + v.toLocaleString(undefined, { minimumFractionDigits: lang === 'zh' ? 0 : 2, maximumFractionDigits: 2 });
+  return { n, base, disc, tax, total, sym, fmt, hasDisc };
+}
+function confirmRoomBooking() {
+  const nm = (state.guestName || '').trim();
+  const tel = (state.guestPhone || '').trim();
+  if (!nm) return toast(lang === 'zh' ? '请填写入住人姓名' : 'Please enter the guest name');
+  if (!validPhone(tel)) return toast(lang === 'zh' ? '请输入有效的手机号码' : 'Please enter a valid mobile number');
+  const p = calcRoomPrice();
+  const code = 'GH-' + Math.floor(100000 + Math.random() * 899999);
+  state.reservationCode = code;
+  state.lastBooking = {
+    code,
+    guestName: nm,
+    maskedPhone: maskPhone(tel),
+    email: (state.guestEmail || '').trim() || 'alex.chen@ocadu.ca',
+    destId: state.dest,
+    roomIdx: state.selectedRoom,
+    inDate: state.inDate,
+    outDate: state.outDate,
+    nights: p.n,
+    rooms: state.rooms,
+    payMethod: state.payMethod,
+    totalStr: p.fmt(p.total)
+  };
+  toast(lang === 'zh' ? `预订与支付成功 · #${code}` : `Reservation Confirmed · #${code}`);
+  go('booking_done');
+}
 function openInfo(key) {
   const [title, items] = INFO_DOCS[key][lang];
   document.getElementById('sheetBody').innerHTML = `
@@ -726,9 +860,10 @@ function openClub() {
 function reserveDining() {
   const meal = MEALS[state.mealIdx];
   const seatObj = SEATS.find(x => x.id === state.seat) || SEATS[0];
+  const nm = (state.guestName || '').trim() || 'Alex Chen';
   const code = 'GD' + Math.floor(100000 + Math.random() * 899999);
-  state.diningBooking = { mealIdx: state.mealIdx, slot: state.mealSlot, guests: state.diningGuests, seat: seatObj, code };
-  toast(`${meal[lang]} · ${state.mealSlot} · ${t('guests')(state.diningGuests)} · #${code}`);
+  state.diningBooking = { mealIdx: state.mealIdx, slot: state.mealSlot, guests: state.diningGuests, seat: seatObj, guestName: nm, code };
+  toast(`${nm} · ${meal[lang]} · ${state.mealSlot} · #${code}`);
   render();
 }
 
@@ -793,7 +928,7 @@ function renderScreen() {
         </div>
         <div class="hh-copy">
           <span class="eyebrow" style="color:#C2B29C">${t('heroTag')}</span>
-          <h1>${t('welcome')}</h1>
+          <h1>${lang==='zh' ? `欢迎归来，<br>${(state.guestName||'Alex').split(' ')[0]}` : `Welcome back,<br>${(state.guestName||'Alex').split(' ')[0]}`}</h1>
           <p>${t('heroSub')}</p>
         </div>
       </div>
@@ -846,10 +981,13 @@ function renderScreen() {
 
   if (s === 'rooms') return `
     <div class="app-hdr">
-      <div><span class="sub">02 · ${lang==='zh'?'直订选房':'Direct Booking'}</span><div class="ttl">${t('sNames')[1]}</div></div>
+      <div class="hdr-left">
+        ${backIconBtn()}
+        <div><span class="sub">02 · ${lang==='zh'?'直订选房':'Direct Booking'}</span><div class="ttl">${t('sNames')[1]}</div></div>
+      </div>
       <div class="hdr-right">
         <button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button>
-        <button class="back-btn" onclick="go('home')">${t('backHome')}</button>
+        <button class="back-btn" onclick="goBack()">${lang==='zh'?'返回上一步':'← Back'}</button>
       </div>
     </div>
     <div class="pad">
@@ -892,16 +1030,177 @@ function renderScreen() {
             <div class="meta">${lang==='zh'?r.metaZh:r.metaEn}</div>
             <div class="rc-foot">
               <div class="rc-price">${money(r.price, r.priceZh)} <small>${t('perNight')}</small></div>
-              <button class="rc-btn" onclick="state.selectedRoom=${i};toast('${r[lang]} · ${t('nights')(n)}');go('checkin')">${t('bookThis')}</button>
+              <button class="rc-btn" onclick="state.selectedRoom=${i};go('booking')">${t('bookThis')}</button>
             </div>
           </div>
         </div>`).join('')}
     </div>`;
 
+  if (s === 'booking') {
+    const p = calcRoomPrice();
+    const payOpts = [
+      { id:'apple', zh:'微信支付 / Apple Pay', en:'Apple Pay / WeChat Pay', subZh:'即时确认 · 零手续费', subEn:'Instant confirmation · Zero fee' },
+      { id:'card',  zh:'信用卡 · Visa ••4082', en:'Credit Card · Visa ••4082', subZh:'支持 Visa / Mastercard / 银联', subEn:'Visa / Mastercard / UnionPay' },
+      { id:'hotel', zh:'到店支付（信用担保）', en:'Pay at Property (Card Hold)', subZh:'入住前 24 小时免费取消', subEn:'Free cancellation 24h prior' }
+    ];
+    const reqChips = [
+      ['highFloor', lang==='zh'?'高楼层静谧房':'High Floor Quiet'],
+      ['featherFree', lang==='zh'?'无羽绒荞麦枕':'Feather-Free Pillow'],
+      ['lateCheckout', lang==='zh'?'申请 14:00 退房':'14:00 Late Check-out']
+    ];
+    return `
+    <div class="app-hdr">
+      <div class="hdr-left">
+        ${backIconBtn()}
+        <div><span class="sub">02B · ${lang==='zh'?'填写信息与支付':'Guest & Payment'}</span><div class="ttl">${lang==='zh'?'确认入住与支付':'Guest & Payment'}</div></div>
+      </div>
+      <div class="hdr-right">
+        <button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button>
+        <button class="back-btn" onclick="goBack()">${lang==='zh'?'返回上一步':'← Back'}</button>
+      </div>
+    </div>
+    <div class="pad">
+      <div class="steps-bar">
+        <div class="st-seg done">${lang==='zh'?'01 · 选择房型':'01 · ROOM'}</div>
+        <div class="st-seg on">${lang==='zh'?'02 · 姓名与支付':'02 · GUEST & PAY'}</div>
+        <div class="st-seg">${lang==='zh'?'03 · 预订确认':'03 · CONFIRMED'}</div>
+      </div>
+
+      <div class="bk-sum">
+        <div class="th"><img src="${rCur.img}" alt="${rCur[lang]}"></div>
+        <div class="in">
+          <div class="row">
+            <h4>${rCur[lang]}</h4>
+            <button class="bk-edit" onclick="goBack()">${lang==='zh'?'修改':'Edit'}</button>
+          </div>
+          <p>${dCur[lang]}</p>
+          <p>${fmtShort(state.inDate)} — ${fmtShort(state.outDate)} · ${t('nights')(p.n)} · ${state.rooms} ${lang==='zh'?'间':'Rm'} · ${state.adults} ${lang==='zh'?'成人':'Ad'}</p>
+        </div>
+      </div>
+
+      <div class="bk-card">
+        <span class="eyebrow" style="display:block;margin-bottom:9px">${lang==='zh'?'入住人信息':'GUEST INFORMATION'}</span>
+        <div class="bk-field">
+          <label>${lang==='zh'?'入住人姓名 *':'Guest Name *'}<span>GUEST NAME</span></label>
+          <input value="${state.guestName}" placeholder="${lang==='zh'?'请输入入住人真实姓名':'Full name as on ID'}" oninput="state.guestName=this.value">
+        </div>
+        <div class="bk-field">
+          <label>${lang==='zh'?'手机号码 *':'Mobile Number *'}<span>NFC KEY SMS</span></label>
+          <input value="${state.guestPhone}" placeholder="${lang==='zh'?'用于接收 NFC 电子房卡与确认码':'For NFC key & SMS confirmation'}" oninput="state.guestPhone=this.value">
+        </div>
+        <div class="bk-field">
+          <label>${lang==='zh'?'电子邮箱':'Email Address'}<span>E-INVOICE</span></label>
+          <input value="${state.guestEmail}" placeholder="name@example.com" oninput="state.guestEmail=this.value">
+        </div>
+        <div class="bk-field">
+          <label>${lang==='zh'?'会员 / 优惠码':'GRAD Club / Promo'}<span>10% OFF</span></label>
+          <input value="${state.promoCode}" placeholder="${lang==='zh'?'GRAD CLUB 编号（选填）':'Optional promo code'}" oninput="state.promoCode=this.value" onchange="render()">
+        </div>
+        <div class="bk-field">
+          <label>${lang==='zh'?'居停偏好（选填）':'Stay Preferences'}<span>OPTIONAL</span></label>
+          <div class="chip-row">
+            ${reqChips.map(([k,lbl]) => `<button class="req-chip ${state.specialReqs[k]?'on':''}" onclick="state.specialReqs.${k}=!state.specialReqs.${k};render()">${lbl}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="bk-card">
+        <span class="eyebrow" style="display:block;margin-bottom:4px">${lang==='zh'?'选择支付方式':'PAYMENT METHOD'}</span>
+        <div class="pay-list">
+          ${payOpts.map(pm => `
+            <button class="pay-opt ${state.payMethod===pm.id?'on':''}" onclick="state.payMethod='${pm.id}';render()">
+              <div><b>${lang==='zh'?pm.zh:pm.en}</b><small>${lang==='zh'?pm.subZh:pm.subEn}</small></div>
+              <span class="pay-radio"></span>
+            </button>`).join('')}
+        </div>
+      </div>
+
+      <div class="folio-box">
+        <span class="eyebrow" style="display:block;margin-bottom:6px">${lang==='zh'?'费用明细':'PRICE SUMMARY'}</span>
+        <div class="folio-row"><span>${rCur[lang]} (${t('nights')(p.n)} × ${state.rooms})</span><b class="mono">${p.fmt(p.base)}</b></div>
+        ${p.hasDisc ? `<div class="folio-row"><span>${t('disc')}</span><b class="mono" style="color:var(--mineral)">−${p.fmt(p.disc)}</b></div>` : ''}
+        ${lang==='en' ? `<div class="folio-row"><span>${t('tax')}</span><b class="mono">${p.fmt(p.tax)}</b></div>` : `<div class="folio-row"><span>含双早 · 免费取消</span><b class="mono" style="color:var(--mineral)">已含税</b></div>`}
+        <div class="folio-row tot"><span>${lang==='zh'?'应付总额':'Total Due'}</span><span class="serif">${p.fmt(p.total)}</span></div>
+      </div>
+
+      <div class="btn-pair">
+        <button class="btn-full line" onclick="goBack()">${lang==='zh'?'← 上一步':'← Back'}</button>
+        <button class="btn-full" onclick="confirmRoomBooking()">${state.payMethod==='hotel' ? (lang==='zh'?'确认担保预订':'Guarantee Stay') : (lang==='zh'?`支付并确认 · ${p.fmt(p.total)}`:`Pay · ${p.fmt(p.total)}`)}</button>
+      </div>
+      <p style="font-size:10.5px;color:var(--muted);text-align:center;margin-top:9px">${lang==='zh'?'官网直订最优价保证 · 入住前 24 小时免费取消':'Best direct rate · Free cancellation up to 24h before arrival'}</p>
+    </div>`;
+  }
+
+  if (s === 'booking_done') {
+    const bk = state.lastBooking || {
+      code: state.reservationCode,
+      guestName: state.guestName || 'Alex Chen',
+      maskedPhone: maskPhone(state.guestPhone),
+      destId: state.dest,
+      roomIdx: state.selectedRoom,
+      inDate: state.inDate,
+      outDate: state.outDate,
+      nights: n,
+      rooms: state.rooms,
+      payMethod: state.payMethod,
+      totalStr: calcRoomPrice().fmt(calcRoomPrice().total)
+    };
+    const bDest = DESTS.find(x => x.id === bk.destId) || DESTS[0];
+    const bRoom = ROOMS[bk.roomIdx] || ROOMS[0];
+    const payLabel = bk.payMethod === 'apple' ? (lang==='zh'?'微信支付 / Apple Pay':'Apple Pay / WeChat Pay')
+      : bk.payMethod === 'card' ? 'Visa ••4082'
+      : (lang==='zh'?'到店信用担保':'Pay at Property');
+    return `
+    <div class="app-hdr">
+      <div class="hdr-left">
+        ${backIconBtn()}
+        <div><span class="sub">02C · ${lang==='zh'?'步骤 3 / 3 · 已确认':'Step 3 / 3 · Confirmed'}</span><div class="ttl">${lang==='zh'?'预订已确认':'Booking Confirmed'}</div></div>
+      </div>
+      <div class="hdr-right">
+        <button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button>
+        <button class="back-btn" onclick="goBack()">${lang==='zh'?'返回上一步':'← Back'}</button>
+      </div>
+    </div>
+    <div class="pad">
+      <div class="steps-bar">
+        <div class="st-seg done">${lang==='zh'?'01 · 选择房型':'01 · ROOM'}</div>
+        <div class="st-seg done">${lang==='zh'?'02 · 姓名与支付':'02 · PAID'}</div>
+        <div class="st-seg on">${lang==='zh'?'03 · 预订确认':'03 · CONFIRMED'}</div>
+      </div>
+
+      <div class="confirm-hero">
+        <svg><use href="#emblem"/></svg>
+        <h3>${lang==='zh'?'预订已确认':'Reservation Confirmed'}</h3>
+        <p>${lang==='zh'?`${bk.guestName}，期待您的到来。`:`We look forward to welcoming you, ${bk.guestName}.`}</p>
+        <div class="confirm-code">#${bk.code}</div>
+        <p>${lang==='zh'?`NFC 电子房卡将于入住当日 12:00 发送至 ${bk.maskedPhone}<br>抵店免排队，直通客房电梯。`:`Your mobile NFC key will be sent to ${bk.maskedPhone} at 12:00 on check-in day.`}</p>
+      </div>
+
+      <div class="ci-card">
+        <span class="eyebrow" style="display:block;margin-bottom:7px">${lang==='zh'?'订单与支付凭据':'BOOKING & PAYMENT RECEIPT'}</span>
+        <div class="ci-kv"><span>${t('ciGuest')}</span><b>${bk.guestName}</b></div>
+        <div class="ci-kv"><span>${t('ciDest')}</span><b>${bDest[lang]}</b></div>
+        <div class="ci-kv"><span>${t('ciRoom')}</span><b>${bRoom[lang]} × ${bk.rooms}</b></div>
+        <div class="ci-kv"><span>${t('ciStay')}</span><b class="mono">${fmtShort(bk.inDate)} — ${fmtShort(bk.outDate)} (${t('nights')(bk.nights)})</b></div>
+        <div class="ci-kv"><span>${lang==='zh'?'支付方式':'Payment'}</span><b>${payLabel}</b></div>
+        <div class="ci-kv"><span>${lang==='zh'?'已付金额':'Amount'}</span><b class="mono">${bk.totalStr}</b></div>
+      </div>
+
+      <button class="btn-full" style="margin-bottom:9px" onclick="go('checkin')">${lang==='zh'?'前往自助入住与房卡 →':'Proceed to Self Check-in →'}</button>
+      <div class="btn-pair">
+        <button class="btn-full line" onclick="goBack()">${lang==='zh'?'← 返回上一步':'← Back'}</button>
+        <button class="btn-full line" onclick="go('home')">${lang==='zh'?'返回首页':'Back to Home'}</button>
+      </div>
+    </div>`;
+  }
+
   if (s === 'checkin') return `
     <div class="app-hdr">
-      <div><span class="sub">03 · ${lang==='zh'?'无感抵店':'Contactless Arrival'}</span><div class="ttl">${t('sNames')[2]}</div></div>
-      <div class="hdr-right"><button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button><button class="back-btn" onclick="go('home')">${t('backHome')}</button></div>
+      <div class="hdr-left">
+        ${backIconBtn()}
+        <div><span class="sub">03 · ${lang==='zh'?'无感抵店':'Contactless Arrival'}</span><div class="ttl">${t('sNames')[2]}</div></div>
+      </div>
+      <div class="hdr-right"><button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button><button class="back-btn" onclick="goBack()">${lang==='zh'?'返回上一步':'← Back'}</button></div>
     </div>
     <div class="pad">
       <div class="steps-bar">
@@ -910,8 +1209,8 @@ function renderScreen() {
         <div class="st-seg">${t('ciSteps')[2]}</div>
       </div>
       <div class="ci-card">
-        <span class="eyebrow" style="display:block;margin-bottom:7px">RESERVATION #GH-840219</span>
-        <div class="ci-kv"><span>${t('ciGuest')}</span><b>Alex Chen</b></div>
+        <span class="eyebrow" style="display:block;margin-bottom:7px">RESERVATION #${state.reservationCode}</span>
+        <div class="ci-kv"><span>${t('ciGuest')}</span><b>${state.guestName || 'Alex Chen'}</b></div>
         <div class="ci-kv"><span>${t('ciDest')}</span><b>${dCur[lang]}</b></div>
         <div class="ci-kv"><span>${t('ciRoom')}</span><b>${rCur[lang]} × ${state.rooms}</b></div>
         <div class="ci-kv"><span>${t('ciStay')}</span><b class="mono">${fmtShort(state.inDate)} — ${fmtShort(state.outDate)} (${t('nights')(n)})</b></div>
@@ -934,7 +1233,10 @@ function renderScreen() {
 
   if (s === 'key') return `
     <div class="app-hdr">
-      <div><span class="sub">${t('keySub')}</span><div class="ttl">${t('keyHdr')}</div></div>
+      <div class="hdr-left">
+        ${backIconBtn()}
+        <div><span class="sub">${t('keySub')}</span><div class="ttl">${t('keyHdr')}</div></div>
+      </div>
       <div class="hdr-right"><button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button><span class="mono" style="font-size:9.5px;color:#C2B29C">${t('keyActive')}</span></div>
     </div>
     <div class="pad">
@@ -963,7 +1265,10 @@ function renderScreen() {
 
   if (s === 'temp') return `
     <div class="app-hdr">
-      <div><span class="sub">${t('degSub')}</span><div class="ttl">${t('degHdr')}</div></div>
+      <div class="hdr-left">
+        ${backIconBtn()}
+        <div><span class="sub">${t('degSub')}</span><div class="ttl">${t('degHdr')}</div></div>
+      </div>
       <div class="hdr-right"><button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button><button class="back-btn" onclick="go('lighting')">${t('toLight')}</button></div>
     </div>
     <div class="pad">
@@ -1003,7 +1308,10 @@ function renderScreen() {
 
   if (s === 'lighting') return `
     <div class="app-hdr">
-      <div><span class="sub">${t('ltSub')}</span><div class="ttl">${t('ltHdr')}</div></div>
+      <div class="hdr-left">
+        ${backIconBtn()}
+        <div><span class="sub">${t('ltSub')}</span><div class="ttl">${t('ltHdr')}</div></div>
+      </div>
       <div class="hdr-right"><button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button><button class="back-btn" onclick="go('temp')">${t('toTemp')}</button></div>
     </div>
     <div class="pad">
@@ -1040,8 +1348,11 @@ function renderScreen() {
     if (!meal.slots.includes(state.mealSlot)) state.mealSlot = meal.slots[Math.min(2, meal.slots.length - 1)];
     return `
     <div class="app-hdr">
-      <div><span class="sub">${t('srvSub')}</span><div class="ttl">${t('srvHdr')}</div></div>
-      <div class="hdr-right"><button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button></div>
+      <div class="hdr-left">
+        ${backIconBtn()}
+        <div><span class="sub">${t('srvSub')}</span><div class="ttl">${t('srvHdr')}</div></div>
+      </div>
+      <div class="hdr-right"><button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button><button class="back-btn" onclick="goBack()">${lang==='zh'?'返回上一步':'← Back'}</button></div>
     </div>
     <div class="pad">
       <div class="srv-hero">
@@ -1055,7 +1366,7 @@ function renderScreen() {
       ${state.diningBooking ? `
         <div class="dining-conf">
           <span class="eyebrow">${lang==='zh'?'餐位预约已确认':'RESERVATION CONFIRMED'} · #${state.diningBooking.code}</span>
-          <b>${MEALS[state.diningBooking.mealIdx][lang]} · ${state.diningBooking.slot} · ${t('guests')(state.diningBooking.guests)}</b>
+          <b>${state.diningBooking.guestName} · ${MEALS[state.diningBooking.mealIdx][lang]} · ${state.diningBooking.slot} · ${t('guests')(state.diningBooking.guests)}</b>
           <p>${state.diningBooking.seat[lang]} · ${lang==='zh'?'2F 「间」餐厅':'2F JIAN Restaurant'}</p>
         </div>` : ''}
 
@@ -1076,11 +1387,16 @@ function renderScreen() {
         ${meal.slots.map(ts => `<button class="t-slot ${state.mealSlot===ts?'on':''}" onclick="state.mealSlot='${ts}';render()">${ts}</button>`).join('')}
       </div>
 
-      <div class="se-cell" style="margin-bottom:12px">
+      <div class="se-cell" style="margin-bottom:10px">
         <label>${t('seatLbl')}</label>
         <select onchange="state.seat=this.value;render()">
           ${SEATS.map(st => `<option value="${st.id}" ${st.id===state.seat?'selected':''}>${st[lang]}</option>`).join('')}
         </select>
+      </div>
+
+      <div class="se-cell" style="margin-bottom:12px">
+        <label>${lang==='zh'?'预约人姓名 · GUEST NAME':'GUEST NAME'}</label>
+        <input value="${state.guestName}" placeholder="${lang==='zh'?'请输入预约人姓名':'Full name'}" oninput="state.guestName=this.value">
       </div>
 
       <button class="btn-full ${state.diningBooking ? 'bronze' : ''}" style="margin-bottom:15px" onclick="reserveDining()">${state.diningBooking ? `${lang==='zh'?'已预约':'RESERVED'} · ${state.diningBooking.slot} · #${state.diningBooking.code} ✓` : `${t('reserveTbl')} · ${state.mealSlot}`}</button>
@@ -1106,8 +1422,11 @@ function renderScreen() {
     const sym = lang==='zh' ? '¥' : '$';
     return `
     <div class="app-hdr">
-      <div><span class="sub">${t('coSub')}</span><div class="ttl">${t('coHdr')}</div></div>
-      <div class="hdr-right"><button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button><button class="back-btn" onclick="go('home')">${t('backHome')}</button></div>
+      <div class="hdr-left">
+        ${backIconBtn()}
+        <div><span class="sub">${t('coSub')}</span><div class="ttl">${t('coHdr')}</div></div>
+      </div>
+      <div class="hdr-right"><button class="mini-lang" onclick="toggleLang()">${lang==='en'?'中文':'EN'}</button><button class="back-btn" onclick="goBack()">${lang==='zh'?'返回上一步':'← Back'}</button></div>
     </div>
     <div class="pad">
       ${state.checkedOut ? `<div class="done-banner"><h4>${t('coDoneT')}</h4><p>${t('coDoneP')}</p></div>` : ''}
@@ -1125,7 +1444,7 @@ function renderScreen() {
           <div><b style="font-size:12.5px">${t('einvT')}</b><p style="font-size:10.5px;color:var(--muted)">${t('einvD')}</p></div>
           <button class="tog ${state.einvoice?'on':''}" onclick="state.einvoice=!state.einvoice;render()"></button>
         </div>
-        <input class="inv-input" value="alex.chen@ocadu.ca" aria-label="Email">
+        <input class="inv-input" value="${state.guestEmail}" oninput="state.guestEmail=this.value" aria-label="Email">
       </div>
 
       <button class="btn-full ${state.checkedOut?'bronze':''}" onclick="state.checkedOut=true;toast('${t('coDoneT')}');render()">${state.checkedOut ? t('coBtnDone') : t('coBtn')}</button>
